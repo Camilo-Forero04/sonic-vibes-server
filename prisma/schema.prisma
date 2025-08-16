@@ -1,0 +1,31 @@
+// server/prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// --- AÑADE ESTE MODELO ---
+model Order {
+  id              String   @id @default(cuid())
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  totalInCents    Int
+  status          String   @default("PENDING") // Ej: PENDING, PAID, CANCELED
+  paymentMethod   String   // Ej: ONLINE, CASH
+
+  customerName    String
+  customerEmail   String
+  customerPhone   String
+
+  shippingAddress String
+  shippingCity    String
+  shippingDept    String
+
+  wompiTransactionId String? // Opcional, para guardar el ID de la transacción de Wompi
+}
